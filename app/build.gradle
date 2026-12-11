@@ -10,8 +10,8 @@ android {
         applicationId "com.example.justknow"
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "2.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -25,8 +25,28 @@ android {
         buildConfigField "String", "YOUTUBE_API_KEY", "\"${localProps.getProperty('YOUTUBE_API_KEY', '')}\""
     }
 
+    // Release signing: local.properties points RELEASE_SIGNING at a properties file with
+    // storeFile/storePassword/keyAlias/keyPassword. Kept outside the project, never in git.
+    signingConfigs {
+        release {
+            def lp = new Properties()
+            def lpFile = rootProject.file('local.properties')
+            if (lpFile.exists()) lpFile.withInputStream { lp.load(it) }
+            def signingPath = lp.getProperty('RELEASE_SIGNING')
+            if (signingPath != null && file(signingPath).exists()) {
+                def sp = new Properties()
+                file(signingPath).withInputStream { sp.load(it) }
+                storeFile file(sp.getProperty('storeFile'))
+                storePassword sp.getProperty('storePassword')
+                keyAlias sp.getProperty('keyAlias')
+                keyPassword sp.getProperty('keyPassword')
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
