@@ -117,6 +117,22 @@ Community Interaction → Expert & Peer Support
 - What to Expect – Week-by-Week Pregnancy Guide  
 
 ---
+## Building the app
+
+Requirements: JDK 17 and the Android SDK (Android Studio, or the command-line tools).
+
+1. Put your Firebase config file at `app/google-services.json` (download it from Firebase console → Project settings → your Android app). It is not in git.
+2. Add your YouTube Data API v3 key to `local.properties` in the project root (also not in git):
+   ```
+   YOUTUBE_API_KEY=your_key_here
+   ```
+3. Build: `./gradlew assembleDebug` — the APK is written to `app/build/outputs/apk/debug/`.
+
+Notes:
+- Images (profile photos and post photos) are compressed and stored inside Firestore documents, so the project works on Firebase's free Spark plan without Cloud Storage.
+- Video sections and their YouTube search keywords are defined in `app/src/main/java/com/example/justknow/ui/slideshow/VideoSection.java`. Search results are cached on the phone for 24 hours to stay within the free API quota.
+- The food guide (খাদ্য তালিকা) is based on the National Dietary Guidelines for Bangladesh 2025.
+
 ## Link to app
 https://apkpure.com/group/com.example.justknow
 

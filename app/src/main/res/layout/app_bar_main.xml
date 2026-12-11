@@ -15,7 +15,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@drawable/appbar"
+            android:background="@color/pink"
             app:popupTheme="@style/Theme.TryMaya.PopupOverlay" />
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -28,6 +28,8 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="@dimen/fab_margin"
         android:layout_marginBottom="@dimen/fab_margin"
-        app:srcCompat="@android:drawable/ic_dialog_email"
-        android:contentDescription="@string/mail_fab" />
+        app:srcCompat="@android:drawable/ic_input_add"
+        app:tint="@color/white"
+        app:backgroundTint="@color/pink"
+        android:contentDescription="@string/new_post" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

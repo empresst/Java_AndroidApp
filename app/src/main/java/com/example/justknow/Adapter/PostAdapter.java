@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,23 +14,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.justknow.Model.Post;
 import com.example.justknow.R;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.util.Date;
 import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder> {
 
-    private List<Post> mlist;
-    private Activity context;
-    private FirebaseFirestore firestore;
+    private final List<Post> mlist;
+    private final Activity context;
+    private final FirebaseFirestore firestore = FirebaseFirestore.getInstance();
 
-    public PostAdapter(Activity context, List<Post>mlist){
+    public PostAdapter(Activity context, List<Post> mlist) {
         this.mlist = mlist;
         this.context = context;
     }
@@ -39,39 +34,39 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
     @NonNull
     @Override
     public PostViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View v = LayoutInflater.from(context).inflate(R.layout.each_post,parent, false);
-        firestore = FirebaseFirestore.getInstance();
-
-        return new PostViewHolder(v);
+        return new PostViewHolder(LayoutInflater.from(context).inflate(R.layout.each_post, parent, false));
     }
 
     @Override
-    public void onBindViewHolder(@NonNull PostViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull PostViewHolder h, int position) {
         Post post = mlist.get(position);
-        holder.setPostPic(post.getImage());
-        holder.setPostCaption(post.getCaption());
+        h.caption.setText(post.getCaption());
+        h.date.setText(post.getTime() == null ? "" : DateFormat.format("dd/MM/yyyy", post.getTime()));
+        if (post.getImage() == null || post.getImage().isEmpty()) {
+            h.postPic.setVisibility(View.GONE);
+            Glide.with(context).clear(h.postPic);
+        } else {
+            h.postPic.setVisibility(View.VISIBLE);
+            Glide.with(context).load(post.getImage()).into(h.postPic);
+        }
+        long n = post.getCommentCount();
+        h.commentBtn.setText(n > 0 ? "💬 মন্তব্য (" + String.format(new java.util.Locale("bn", "BD"), "%d", n) + ")" : "💬 মন্তব্য করুন");
+        h.commentBtn.setOnClickListener(v -> context.startActivity(
+                new android.content.Intent(context, com.example.justknow.CommentsActivity.class)
+                        .putExtra(com.example.justknow.CommentsActivity.EXTRA_POST_ID, post.getId())
+                        .putExtra(com.example.justknow.CommentsActivity.EXTRA_CAPTION, post.getCaption())));
 
-        long milliseconds = post.getTime().getTime();
-        String date = DateFormat.format("MM/dd/yyyy", new Date(milliseconds)).toString();
-        holder.setPostDate(date);
-
+        h.username.setText("");
+        h.profilePic.setImageResource(R.drawable.ma);
         String userId = post.getUser();
-        firestore.collection("Users").document(userId).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
-                if(task.isSuccessful()){
-                    String username = task.getResult().getString("name");
-                    String image = task.getResult().getString("image");
-
-                    holder.setProfilePic(image);
-                    holder.setPostUsername(username);
-                }
-                else {
-                    Toast.makeText(context, task.getException().toString(), Toast.LENGTH_SHORT).show();
-                }
-            }
+        if (userId == null) return;
+        h.itemView.setTag(userId);
+        firestore.collection("Users").document(userId).get().addOnSuccessListener(doc -> {
+            if (!userId.equals(h.itemView.getTag()) || context.isDestroyed()) return; // row was reused
+            String name = doc.getString("name");
+            h.username.setText(name != null ? name : "ব্যবহারকারী");
+            Glide.with(context).load(doc.getString("image")).placeholder(R.drawable.ma).into(h.profilePic);
         });
-
     }
 
     @Override
@@ -79,44 +74,20 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         return mlist.size();
     }
 
-    public class PostViewHolder extends RecyclerView.ViewHolder{
+    static class PostViewHolder extends RecyclerView.ViewHolder {
+        final ImageView postPic;
+        final CircleImageView profilePic;
+        final TextView username, date, caption;
+        final com.google.android.material.button.MaterialButton commentBtn;
 
-        ImageView  postPic, CommentsPic, LikePic;
-        CircleImageView profilePic;
-        TextView postUsername, postDate, postCaption, postLikes;
-        View mView;
-        public PostViewHolder(@NonNull View itemView) {
-            super(itemView);
-            mView = itemView;
-        }
-        public void setPostPic(String urlPost){
-            postPic = mView.findViewById(R.id.user_post);
-            Glide.with(context).load(urlPost).into(postPic);
-        }
-        public void setProfilePic(String urlProfilePic){
-            profilePic = mView.findViewById(R.id.profile_pic);
-            Glide.with(context).load(urlProfilePic).into(profilePic);
-        }
-        public void setCommentsPic(String urlPost){
-            CommentsPic = mView.findViewById(R.id.comments);
-            Glide.with(context).load(urlPost).into(CommentsPic);
-        }
-        public void setLikePic(String urlPost){
-            LikePic = mView.findViewById(R.id.like_btn);
-            Glide.with(context).load(urlPost).into(LikePic);
-        }
-        public void setPostUsername(String username){
-            postUsername = mView.findViewById(R.id.username_tv);
-            postUsername.setText(username);
-        }
-        public void setPostDate(String date){
-            postDate = mView.findViewById(R.id.date_tv);
-            postDate.setText(date);
-        }
-        public void setPostCaption(String caption){
-            postCaption = mView.findViewById(R.id.caption_tv);
-            postCaption.setText(caption);
+        PostViewHolder(@NonNull View v) {
+            super(v);
+            postPic = v.findViewById(R.id.user_post);
+            profilePic = v.findViewById(R.id.profile_pic);
+            username = v.findViewById(R.id.username_tv);
+            date = v.findViewById(R.id.date_tv);
+            caption = v.findViewById(R.id.caption_tv);
+            commentBtn = v.findViewById(R.id.commentBtn);
         }
     }
 }
-

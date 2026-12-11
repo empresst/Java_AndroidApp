@@ -1,16 +1,6 @@
 package com.example.justknow;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-
-import android.Manifest;
-import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -19,132 +9,112 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.justknow.Model.Post;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
-import com.google.firebase.storage.UploadTask;
-import com.theartofdev.edmodo.cropper.CropImage;
-import com.theartofdev.edmodo.cropper.CropImageView;
 
 import java.util.HashMap;
+import java.util.Map;
 
+/** New question or blog post: text, with an optional photo. */
 public class AddPostActivity extends AppCompatActivity {
 
-    private Button mAddPostBtn;
     private EditText mCaptionText;
     private ImageView iv;
     private ProgressBar progressBar;
-    private Uri postImageUri = null;
-    private StorageReference storageReference;
-    private FirebaseFirestore firebaseFirestore;
-    private FirebaseAuth auth;
-    private String CurrentUid;
+    private Uri postImageUri;
+    private String type; // Post.QUESTION or Post.BLOG
+    private com.google.android.material.appbar.MaterialToolbar toolbar;
+
+    public static final String EXTRA_TYPE = "type";
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    postImageUri = uri;
+                    iv.setImageURI(uri);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_post);
 
-        mAddPostBtn = findViewById(R.id.button3);
+        Button mAddPostBtn = findViewById(R.id.button3);
         mCaptionText = findViewById(R.id.captionPost);
         iv = findViewById(R.id.imageView6);
-        storageReference = FirebaseStorage.getInstance().getReference();
-        firebaseFirestore = FirebaseFirestore.getInstance();
-        auth = FirebaseAuth.getInstance();
-        CurrentUid = auth.getCurrentUser().getUid();
-
         progressBar = findViewById(R.id.postProgressBar);
         progressBar.setVisibility(View.INVISIBLE);
 
-        mAddPostBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                progressBar.setVisibility(View.VISIBLE);
-                String Caption = mCaptionText.getText().toString();
-                if(!Caption.isEmpty() && postImageUri != null){
-                    StorageReference postRef = storageReference.child("post_images").child(FieldValue.serverTimestamp().toString() + ".jpg");
-                    postRef.putFile(postImageUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                        @Override
-                        public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                            if(task.isSuccessful()){
-                                postRef.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                    @Override
-                                    public void onSuccess(Uri uri) {
-                                        HashMap<String, Object>postMap = new HashMap<>();
-                                        postMap.put("image", uri.toString());
-                                        postMap.put("user", CurrentUid);
-                                        postMap.put("caption",Caption);
-                                        postMap.put("time",FieldValue.serverTimestamp());
-
-                                        firebaseFirestore.collection("posts").add(postMap).addOnCompleteListener(new OnCompleteListener<DocumentReference>() {
-                                            @Override
-                                            public void onComplete(@NonNull Task<DocumentReference> task) {
-                                                if(task.isSuccessful()){
-                                                    progressBar.setVisibility(View.INVISIBLE);
-                                                    Toast.makeText(AddPostActivity.this, "Post Added Successfully", Toast.LENGTH_SHORT).show();
-                                                    startActivity(new Intent(AddPostActivity.this,MainActivity.class));
-                                                    finish();
-                                                }
-                                                else{
-                                                    progressBar.setVisibility(View.INVISIBLE);
-                                                    Toast.makeText(AddPostActivity.this, task.getException().toString(), Toast.LENGTH_SHORT).show();
-                                                }
-                                            }
-                                        });
-                                    }
-                                });
-                            }
-                            else{
-                                progressBar.setVisibility(View.INVISIBLE);
-                                Toast.makeText(AddPostActivity.this, task.getException().getMessage(), Toast.LENGTH_SHORT).show();
-                            }
-                        }
-                    });
-                }
-                else {
-                    progressBar.setVisibility(View.INVISIBLE);
-                    Toast.makeText(AddPostActivity.this, "Please Add Image and Describe your problems", Toast.LENGTH_SHORT).show();
-                }
-            }
+        // Starts on the tab the user came from; the radio buttons let them change it.
+        type = Post.BLOG.equals(getIntent().getStringExtra(EXTRA_TYPE)) ? Post.BLOG : Post.QUESTION;
+        toolbar = findViewById(R.id.toolbar2);
+        toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material);
+        toolbar.setNavigationOnClickListener(v -> finish());
+        android.widget.RadioGroup group = findViewById(R.id.typeGroup);
+        group.check(Post.QUESTION.equals(type) ? R.id.typeQuestion : R.id.typeBlog);
+        group.setOnCheckedChangeListener((g, checkedId) -> {
+            type = checkedId == R.id.typeQuestion ? Post.QUESTION : Post.BLOG;
+            updateLabels();
         });
+        updateLabels();
 
-        iv.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
-                    if(ContextCompat.checkSelfPermission(AddPostActivity.this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
-                        ActivityCompat.requestPermissions(AddPostActivity.this,new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
-                    }
-                    else {
-                        CropImage.activity()
-                                .setGuidelines(CropImageView.Guidelines.ON)
-                                .setAspectRatio(3,2)
-                                .setMinCropResultSize(512,512)
-                                .start(AddPostActivity.this);
-                    }
-                }
-            }
-        });
+        iv.setOnClickListener(v -> pickPhoto.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build()));
+        mAddPostBtn.setOnClickListener(v -> post());
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if(requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE){
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            if(resultCode == RESULT_OK){
-                postImageUri = result.getUri();
-                iv.setImageURI(postImageUri);
-            }
-            else if(resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE){
-                Toast.makeText(this,result.getError().toString(), Toast.LENGTH_SHORT).show();
+    private void updateLabels() {
+        boolean question = Post.QUESTION.equals(type);
+        toolbar.setTitle(question ? "নতুন প্রশ্ন" : "নতুন পোস্ট");
+        // The hint lives on the TextInputLayout that wraps the text field.
+        ((com.google.android.material.textfield.TextInputLayout) mCaptionText.getParent().getParent())
+                .setHint(question ? "আপনার প্রশ্ন লিখুন" : "আপনার অভিজ্ঞতা বা পরামর্শ লিখুন");
+    }
+
+    private void post() {
+        String caption = mCaptionText.getText().toString().trim();
+        if (caption.isEmpty()) {
+            Toast.makeText(this, "কিছু লিখুন", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        progressBar.setVisibility(View.VISIBLE);
+
+        String image = null; // photo is optional
+        if (postImageUri != null) {
+            try {
+                image = ImageUtil.toDataUrl(this, postImageUri, 1024);
+            } catch (Exception e) {
+                progressBar.setVisibility(View.INVISIBLE);
+                Toast.makeText(this, "ছবি লোড করা যায়নি", Toast.LENGTH_SHORT).show();
+                return;
             }
         }
+
+        Map<String, Object> postMap = new HashMap<>();
+        postMap.put("image", image);
+        postMap.put("user", FirebaseAuth.getInstance().getCurrentUser().getUid());
+        postMap.put("caption", caption);
+        postMap.put("time", FieldValue.serverTimestamp());
+        postMap.put("type", type);
+        postMap.put("commentCount", 0);
+
+        FirebaseFirestore.getInstance().collection("posts").add(postMap)
+                .addOnSuccessListener(ref -> {
+                    Toast.makeText(this, "পোস্ট যোগ হয়েছে", Toast.LENGTH_SHORT).show();
+                    finish(); // back to the feed, which refreshes on resume
+                })
+                .addOnFailureListener(e -> {
+                    progressBar.setVisibility(View.INVISIBLE);
+                    Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 }

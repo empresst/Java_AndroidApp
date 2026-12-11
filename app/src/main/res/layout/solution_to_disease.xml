@@ -1,428 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F14C84"
-    android:fitsSystemWindows="true"
-    tools:context=".diseases"
-    tools:openDrawer="start">
+    android:layout_height="match_parent">
 
-    <androidx.cardview.widget.CardView android:id="@+id/cardView"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:cardCornerRadius="10dp"
-        android:layout_margin="20dp"
-        >
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <ImageView android:id="@+id/thumbImage"
-            android:src="@drawable/chef"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="start"
-            android:layout_margin="10dp"
-            />
+        <TextView
+            style="@style/BodyText"
+            android:text="গর্ভাবস্থায় কিছু সাধারণ স্বাস্থ্য সমস্যা ও তাদের লক্ষণ। এমন লক্ষণ দেখা দিলে দেরি না করে চিকিৎসকের পরামর্শ নিন।" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:layout_marginStart="140dp"
-            android:layout_gravity="center_vertical"
-            >
-            <TextView android:id="@+id/resturantName"
-                android:layout_width="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#E61414"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:layout_marginTop="05dp"
-                />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView android:id="@+id/resturantAddress"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="রক্তস্বল্পতা (অ্যানিমিয়া)"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-            <TextView android:id="@+id/resturantHours"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                />
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="লক্ষণ: ক্লান্তি, দুর্বলতা, ফ্যাকাশে ত্বক, মাথা ঘোরা" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-
-        </LinearLayout>
-
-
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView3"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:layout_marginTop="100dp"
-        app:cardCornerRadius="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardView"
-        >
-
-        <ImageView
-            android:id="@+id/thumbImage3"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="start"
-            android:layout_margin="10dp"
-            android:src="@drawable/chef" />
-
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="140dp"
-            android:orientation="vertical">
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
 
-            <TextView
-                android:id="@+id/resturantName3"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="05dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="#E61414"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/resturantAddress3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="গর্ভকালীন ডায়াবেটিস"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/resturantHours3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="লক্ষণ: অতিরিক্ত পিপাসা, ঘন ঘন প্রস্রাব, অতিরিক্ত ঘাম, অতিরিক্ত ওজন, ক্লান্তি" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-
-        </LinearLayout>
-
-
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView4"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:layout_marginTop="100dp"
-        app:cardCornerRadius="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardView2"
-        >
-
-        <ImageView
-            android:id="@+id/thumbImage4"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="start"
-            android:layout_margin="10dp"
-            android:src="@drawable/chef" />
-
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="140dp"
-            android:orientation="vertical">
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
 
-            <TextView
-                android:id="@+id/resturantName4"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="05dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="#E61414"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/resturantAddress4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="উচ্চ রক্তচাপ"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/resturantHours4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="লক্ষণ: মাথা ঘোরা, রক্তচাপ বেশি থাকা, ক্লান্তি, শ্বাসকষ্ট" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-
-        </LinearLayout>
-
-
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView5"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:layout_marginTop="100dp"
-        app:cardCornerRadius="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardView3"
-        >
-
-        <ImageView
-            android:id="@+id/thumbImage5"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="start"
-            android:layout_margin="10dp"
-            android:src="@drawable/chef" />
-
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="140dp"
-            android:orientation="vertical">
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
 
-            <TextView
-                android:id="@+id/resturantName5"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="05dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="#E61414"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/resturantAddress5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="মূত্রনালীর সংক্রমণ (ইউটিআই)"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/resturantHours5"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="লক্ষণ: ঘন ঘন প্রস্রাব, প্রস্রাবে জ্বালাপোড়া, প্রস্রাবের রং বা গন্ধ অস্বাভাবিক, তলপেটে ব্যথা" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-
-        </LinearLayout>
-
-
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView6"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:layout_marginTop="100dp"
-        app:cardCornerRadius="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardView4"
-        >
-
-        <ImageView
-            android:id="@+id/thumbImage6"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="start"
-            android:layout_margin="10dp"
-            android:src="@drawable/chef" />
-
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="140dp"
-            android:orientation="vertical">
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
 
-            <TextView
-                android:id="@+id/resturantName6"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="05dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="#E61414"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/resturantAddress6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="মাড়ির প্রদাহ (জিঞ্জিভাইটিস)"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/resturantHours6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="লক্ষণ: মাড়ি ফোলা, গাঢ় লাল মাড়ি, মাড়িতে প্রদাহ ও ব্যথা, ব্রাশ করার সময় রক্ত পড়া" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-
-        </LinearLayout>
-
-
-    </androidx.cardview.widget.CardView>
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardView2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        android:layout_marginTop="100dp"
-        app:cardCornerRadius="10dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardView5"
-        >
-
-        <ImageView
-            android:id="@+id/thumbImage2"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:layout_gravity="start"
-            android:layout_margin="10dp"
-            android:src="@drawable/chef" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:layout_marginStart="140dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/resturantName2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="05dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="#E61414"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/resturantAddress2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/resturantHours2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-
-        </LinearLayout>
-
-
-    </androidx.cardview.widget.CardView>
-
-<!--    <androidx.recyclerview.widget.RecyclerView-->
-<!--        android:id="@+id/recyclerView1"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="212dp"-->
-<!--        android:paddingBottom="20dp"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintHorizontal_bias="0.0"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toTopOf="parent" />-->
-
-
-    <!--<Button
-        android:id="@+id/signout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:background="@drawable/button_bg"
-        android:gravity="center"
-        android:padding="5dp"
-        android:text="Sign Out"
-        android:textSize="16dp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"></Button>-->
-
-
-    <!--this the navigation view which draws
-            and shows the navigation drawer-->
-    <!--include the menu created in the menu folder-->
-
-</androidx.constraintlayout.widget.ConstraintLayout>
-
+    </LinearLayout>
+</ScrollView>

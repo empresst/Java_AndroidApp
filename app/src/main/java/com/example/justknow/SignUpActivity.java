@@ -66,7 +66,7 @@ public class SignUpActivity extends AppCompatActivity {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if(task.isSuccessful()){
-                                Toast.makeText(SignUpActivity.this,"SignUp Successful",Toast.LENGTH_SHORT).show();
+                                Toast.makeText(SignUpActivity.this,"নিবন্ধন সফল হয়েছে",Toast.LENGTH_SHORT).show();
                                 startActivity(new Intent(SignUpActivity.this, LoginActivity.class));
                                 finish();
                             }
@@ -77,7 +77,7 @@ public class SignUpActivity extends AppCompatActivity {
                     });
                 }
                 else {
-                    Toast.makeText(SignUpActivity.this,"Please Enter email and password",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(SignUpActivity.this,"ইমেইল ও পাসওয়ার্ড লিখুন",Toast.LENGTH_SHORT).show();
                 }
             }
         });
