@@ -9,7 +9,7 @@
         android:id="@+id/commentPic"
         android:layout_width="36dp"
         android:layout_height="36dp"
-        android:src="@drawable/ma" />
+        android:src="@drawable/avatar_loading" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -39,6 +39,17 @@
                 android:layout_height="wrap_content"
                 android:alpha="0.6"
                 android:textSize="11sp" />
+
+            <ImageButton
+                android:id="@+id/deleteComment"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="মন্তব্য মুছুন"
+                android:scaleType="fitCenter"
+                android:src="@android:drawable/ic_menu_delete"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView

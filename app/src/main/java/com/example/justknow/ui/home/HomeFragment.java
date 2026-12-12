@@ -38,6 +38,7 @@ public class HomeFragment extends Fragment {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
         adapter = new PostAdapter(requireActivity(), posts);
+        adapter.setOnPostDeleted(this::loadPosts);
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerView.setAdapter(adapter);
         binding.swipeRefresh.setOnRefreshListener(this::loadPosts);

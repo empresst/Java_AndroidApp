@@ -112,9 +112,12 @@ public class CommentsActivity extends AppCompatActivity {
             Timestamp t = c.getTimestamp("time");
             h.date.setText(t == null ? "" : DateFormat.format("dd/MM/yyyy", t.toDate()));
             h.name.setText("");
-            h.pic.setImageResource(R.drawable.ma);
+            h.pic.setImageResource(R.drawable.avatar_loading);
 
             String uid = c.getString("user");
+            boolean mine = uid != null && uid.equals(FirebaseAuth.getInstance().getUid());
+            h.delete.setVisibility(mine ? View.VISIBLE : View.GONE);
+            h.delete.setOnClickListener(v -> confirmDelete(c));
             if (uid == null) return;
             h.itemView.setTag(uid);
             DocumentSnapshot cached = users.get(uid);
@@ -128,10 +131,24 @@ public class CommentsActivity extends AppCompatActivity {
             }
         }
 
+        private void confirmDelete(DocumentSnapshot c) {
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(CommentsActivity.this)
+                    .setTitle("মন্তব্যটি মুছে ফেলবেন?")
+                    .setNegativeButton("বাতিল", null)
+                    .setPositiveButton("মুছুন", (d, w) -> c.getReference().delete()
+                            .addOnSuccessListener(x -> {
+                                postRef.update("commentCount", FieldValue.increment(-1));
+                                load();
+                            })
+                            .addOnFailureListener(e -> Toast.makeText(CommentsActivity.this,
+                                    "মুছে ফেলা যায়নি: " + e.getMessage(), Toast.LENGTH_LONG).show()))
+                    .show();
+        }
+
         private void showUser(Holder h, DocumentSnapshot u) {
             String name = u.getString("name");
             h.name.setText(name != null ? name : "ব্যবহারকারী");
-            Glide.with(CommentsActivity.this).load(u.getString("image")).placeholder(R.drawable.ma).into(h.pic);
+            Avatar.show(h.pic, u.getId(), name, u.getString("image"));
         }
 
         @Override
@@ -142,6 +159,7 @@ public class CommentsActivity extends AppCompatActivity {
         class Holder extends RecyclerView.ViewHolder {
             final CircleImageView pic;
             final TextView name, date, text;
+            final android.widget.ImageButton delete;
 
             Holder(View v) {
                 super(v);
@@ -149,6 +167,7 @@ public class CommentsActivity extends AppCompatActivity {
                 name = v.findViewById(R.id.commentName);
                 date = v.findViewById(R.id.commentDate);
                 text = v.findViewById(R.id.commentText);
+                delete = v.findViewById(R.id.deleteComment);
             }
         }
     }

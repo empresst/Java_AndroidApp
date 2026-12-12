@@ -61,7 +61,7 @@ public class SetUp extends AppCompatActivity {
             if (doc.exists()) {
                 name.setText(doc.getString("name"));
                 existingImage = doc.getString("image");
-                Glide.with(SetUp.this).load(existingImage).placeholder(R.drawable.ma).into(circleImageView);
+                Glide.with(SetUp.this).load(existingImage).placeholder(R.drawable.addpro).into(circleImageView);
             }
         });
 

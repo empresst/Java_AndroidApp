@@ -26,9 +26,45 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
     private final Activity context;
     private final FirebaseFirestore firestore = FirebaseFirestore.getInstance();
 
+    private Runnable onPostDeleted = () -> { };
+
     public PostAdapter(Activity context, List<Post> mlist) {
         this.mlist = mlist;
         this.context = context;
+    }
+
+    /** Called after the user deletes one of their own posts, so the screen can reload. */
+    public void setOnPostDeleted(Runnable r) {
+        onPostDeleted = r;
+    }
+
+    private static String myUid() {
+        com.google.firebase.auth.FirebaseUser u = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+        return u == null ? null : u.getUid();
+    }
+
+    /** Deletes the post's comments, then the post itself. */
+    private void confirmDelete(Post post) {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(context)
+                .setTitle("পোস্টটি মুছে ফেলবেন?")
+                .setMessage("পোস্ট ও এর সব মন্তব্য স্থায়ীভাবে মুছে যাবে।")
+                .setNegativeButton("বাতিল", null)
+                .setPositiveButton("মুছুন", (d, w) -> {
+                    com.google.firebase.firestore.DocumentReference ref = firestore.collection("posts").document(post.getId());
+                    ref.collection("comments").get().continueWithTask(task -> {
+                        com.google.firebase.firestore.WriteBatch batch = firestore.batch();
+                        if (task.isSuccessful()) {
+                            for (com.google.firebase.firestore.DocumentSnapshot c : task.getResult()) batch.delete(c.getReference());
+                        }
+                        batch.delete(ref);
+                        return batch.commit();
+                    }).addOnSuccessListener(x -> {
+                        android.widget.Toast.makeText(context, "পোস্ট মুছে ফেলা হয়েছে", android.widget.Toast.LENGTH_SHORT).show();
+                        onPostDeleted.run();
+                    }).addOnFailureListener(e -> android.widget.Toast.makeText(context,
+                            "মুছে ফেলা যায়নি: " + e.getMessage(), android.widget.Toast.LENGTH_LONG).show());
+                })
+                .show();
     }
 
     @NonNull
@@ -56,16 +92,20 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
                         .putExtra(com.example.justknow.CommentsActivity.EXTRA_POST_ID, post.getId())
                         .putExtra(com.example.justknow.CommentsActivity.EXTRA_CAPTION, post.getCaption())));
 
-        h.username.setText("");
-        h.profilePic.setImageResource(R.drawable.ma);
         String userId = post.getUser();
+        boolean mine = userId != null && userId.equals(myUid());
+        h.deletePost.setVisibility(mine ? View.VISIBLE : View.GONE);
+        h.deletePost.setOnClickListener(v -> confirmDelete(post));
+
+        h.username.setText("");
+        h.profilePic.setImageResource(R.drawable.avatar_loading);
         if (userId == null) return;
         h.itemView.setTag(userId);
         firestore.collection("Users").document(userId).get().addOnSuccessListener(doc -> {
             if (!userId.equals(h.itemView.getTag()) || context.isDestroyed()) return; // row was reused
             String name = doc.getString("name");
             h.username.setText(name != null ? name : "ব্যবহারকারী");
-            Glide.with(context).load(doc.getString("image")).placeholder(R.drawable.ma).into(h.profilePic);
+            com.example.justknow.Avatar.show(h.profilePic, userId, name, doc.getString("image"));
         });
     }
 
@@ -79,6 +119,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
         final CircleImageView profilePic;
         final TextView username, date, caption;
         final com.google.android.material.button.MaterialButton commentBtn;
+        final android.widget.ImageButton deletePost;
 
         PostViewHolder(@NonNull View v) {
             super(v);
@@ -88,6 +129,7 @@ public class PostAdapter extends RecyclerView.Adapter<PostAdapter.PostViewHolder
             date = v.findViewById(R.id.date_tv);
             caption = v.findViewById(R.id.caption_tv);
             commentBtn = v.findViewById(R.id.commentBtn);
+            deletePost = v.findViewById(R.id.deletePost);
         }
     }
 }
