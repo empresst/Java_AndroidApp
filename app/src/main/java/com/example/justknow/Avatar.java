@@ -1,58 +1,41 @@
 package com.example.justknow;
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
 
 /**
- * Profile pictures. Users who never uploaded a photo get a colored circle with the first letter
- * of their name; the color comes from their user id, so each person keeps the same distinct color.
+ * Profile pictures. Users who never uploaded a photo get one of 12 illustrated avatars, picked
+ * from their user id so each person always keeps the same one.
+ *
+ * Avatars: "Lorelei" by Lisa Wischofsky via DiceBear, CC0 1.0 (public domain),
+ * https://www.figma.com/community/file/1198749693280469639
  */
 public final class Avatar {
 
-    private static final int[] COLORS = {
-            0xFFE75480, 0xFF8E44AD, 0xFF2E86C1, 0xFF17A589, 0xFFD68910,
-            0xFFCB4335, 0xFF1ABC9C, 0xFF5D6D7E, 0xFFAF7AC5, 0xFF52BE80,
+    private static final int[] AVATARS = {
+            R.drawable.avatar_01, R.drawable.avatar_02, R.drawable.avatar_03, R.drawable.avatar_04,
+            R.drawable.avatar_05, R.drawable.avatar_06, R.drawable.avatar_07, R.drawable.avatar_08,
+            R.drawable.avatar_09, R.drawable.avatar_10, R.drawable.avatar_11, R.drawable.avatar_12,
     };
 
     private Avatar() {
     }
 
-    public static void show(ImageView view, String userId, String name, String imageUrl) {
-        if (imageUrl != null && !imageUrl.isEmpty()) {
-            // Old photos in the (now locked) Firebase Storage fail to load: fall back to the letter avatar.
-            android.graphics.drawable.BitmapDrawable fallback =
-                    new android.graphics.drawable.BitmapDrawable(view.getResources(), letter(userId, name));
-            Glide.with(view).load(imageUrl).placeholder(fallback).error(fallback).into(view);
-        } else {
-            Glide.with(view).clear(view);
-            view.setImageBitmap(letter(userId, name));
-        }
+    /** The default avatar for a user id. */
+    public static int defaultFor(String userId) {
+        int h = (userId == null ? "" : userId).hashCode();
+        return AVATARS[Math.floorMod(h, AVATARS.length)];
     }
 
-    private static Bitmap letter(String userId, String name) {
-        int size = 128;
-        Bitmap bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(bmp);
-        int color = COLORS[Math.abs((userId == null ? "" : userId).hashCode()) % COLORS.length];
-        c.drawColor(color);
-
-        String initial = "?";
-        if (name != null && !name.trim().isEmpty()) {
-            initial = new String(Character.toChars(name.trim().codePointAt(0))).toUpperCase();
+    public static void show(ImageView view, String userId, String name, String imageUrl) {
+        int fallback = defaultFor(userId);
+        if (imageUrl != null && !imageUrl.isEmpty()) {
+            // Old photos in the (now locked) Firebase Storage fail to load: fall back to the avatar.
+            Glide.with(view).load(imageUrl).placeholder(R.drawable.avatar_loading).error(fallback).into(view);
+        } else {
+            Glide.with(view).clear(view);
+            view.setImageResource(fallback);
         }
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(Color.WHITE);
-        p.setTextSize(size * 0.5f);
-        p.setTypeface(Typeface.DEFAULT_BOLD);
-        p.setTextAlign(Paint.Align.CENTER);
-        float y = size / 2f - (p.descent() + p.ascent()) / 2f;
-        c.drawText(initial, size / 2f, y, p);
-        return bmp;
     }
 }

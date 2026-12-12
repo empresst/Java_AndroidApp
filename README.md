@@ -132,6 +132,7 @@ Notes:
 - Images (profile photos and post photos) are compressed and stored inside Firestore documents, so the project works on Firebase's free Spark plan without Cloud Storage.
 - Video sections and their YouTube search keywords are defined in `app/src/main/java/com/example/justknow/ui/slideshow/VideoSection.java`. Search results are cached on the phone for 24 hours to stay within the free API quota.
 - The food guide (খাদ্য তালিকা) is based on the National Dietary Guidelines for Bangladesh 2025.
+- Default profile avatars: "Lorelei" by Lisa Wischofsky (via DiceBear), CC0 1.0 public domain.
 
 ## Link to app
 https://apkpure.com/group/com.example.justknow
