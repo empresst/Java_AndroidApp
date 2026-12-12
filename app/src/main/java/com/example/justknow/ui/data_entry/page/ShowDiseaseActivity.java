@@ -57,14 +57,25 @@ public class ShowDiseaseActivity extends AppCompatActivity {
         StringBuilder builder = new StringBuilder();
         int ind = 1;
         if (diseases.isEmpty()) {
-            builder.append("You have nothing to worry about");
+            builder.append("চিন্তার কিছু নেই। তবুও নিয়মিত চেকআপ করান।");
         } else {
-            builder.append("You are possible affected by:").append("\n");
+            builder.append("আপনার নিচের সমস্যা থাকতে পারে। চিকিৎসকের পরামর্শ নিন:").append("\n");
         }
         for (String disease : diseases) {
-            builder.append(ind++).append(". ").append(disease).append("\n");
+            builder.append(ind++).append(". ").append(banglaName(disease)).append("\n");
         }
         return builder.toString();
+    }
+
+    private static String banglaName(String disease) {
+        switch (disease) {
+            case "Anemia": return "রক্তস্বল্পতা (অ্যানিমিয়া)";
+            case "Gestational Diabetes": return "গর্ভকালীন ডায়াবেটিস";
+            case "High Blood Pressure": return "উচ্চ রক্তচাপ";
+            case "Urinary Tract Infections": return "মূত্রনালীর সংক্রমণ (ইউটিআই)";
+            case "Gingivitis": return "মাড়ির প্রদাহ (জিঞ্জিভাইটিস)";
+            default: return disease;
+        }
     }
 
     private boolean isOverweight() {

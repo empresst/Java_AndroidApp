@@ -1,16 +1,7 @@
 package com.example.justknow;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-
-import android.Manifest;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -18,162 +9,100 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+
 import com.bumptech.glide.Glide;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
-import com.google.firebase.storage.UploadTask;
-import com.theartofdev.edmodo.cropper.CropImage;
-import com.theartofdev.edmodo.cropper.CropImageView;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
+/** Profile screen: choose a name and profile photo. */
 public class SetUp extends AppCompatActivity {
 
     private CircleImageView circleImageView;
     private EditText name;
-    private Button savedata;
-    private FirebaseAuth auth;
-    private Uri imageUri, i2, downloadUri=null;
-    public static final int IMAGE_CODE = 1;
+    private ProgressBar pbar;
+    private Uri imageUri;          // newly picked photo, if any
+    private String existingImage;  // photo already saved, if any
     private String uid;
     private FirebaseFirestore firestore;
-    private StorageReference storageReference;
-    private ProgressBar pbar;
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    imageUri = uri;
+                    circleImageView.setImageURI(uri);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_set_up);
 
-
         circleImageView = findViewById(R.id.pro_pic);
         name = findViewById(R.id.pro_name);
-        savedata = findViewById(R.id.save);
-        auth = FirebaseAuth.getInstance();
-
-
-
-        storageReference = FirebaseStorage.getInstance().getReference();
-        firestore = FirebaseFirestore.getInstance();
-        uid = auth.getCurrentUser().getUid();
-
-        firestore.collection("Users").document(uid).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
-                if(task.isSuccessful()){
-                    if(task.getResult().exists()){
-                        String namea = task.getResult().getString("name");
-                        String imageUrl = task.getResult().getString("image");
-                        name.setText(namea);
-                        Glide.with(SetUp.this).load(imageUrl).into(circleImageView);
-                    }
-                }
-            }
-        });
-
+        Button savedata = findViewById(R.id.save);
         pbar = findViewById(R.id.progressBar2);
         pbar.setVisibility(View.INVISIBLE);
-        savedata.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                pbar.setVisibility(View.VISIBLE);
-                String nname = name.getText().toString();
-                if(!nname.isEmpty() && imageUri != null){
-                    StorageReference srf = storageReference.child("Profile_Pic").child(uid + ".jpg");
-                    srf.putFile(imageUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                        @Override
-                        public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                            if(task.isSuccessful()){
-                                saveToFireStore(task, nname, srf);
-                            }
-                            else{
-                                pbar.setVisibility(View.INVISIBLE);
-                                Toast.makeText(SetUp.this,task.getException().getMessage(),Toast.LENGTH_SHORT).show();
-                            }
-                        }
-                    });
-                }
-                else{
-                    //pbar.setVisibility(View.INVISIBLE);
-                    Toast.makeText(SetUp.this,"Please Select Profile Pic and Write your name", Toast.LENGTH_SHORT).show();
-                }
+
+        firestore = FirebaseFirestore.getInstance();
+        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        firestore.collection("Users").document(uid).get().addOnSuccessListener(doc -> {
+            if (doc.exists()) {
+                name.setText(doc.getString("name"));
+                existingImage = doc.getString("image");
+                Glide.with(SetUp.this).load(existingImage).placeholder(R.drawable.ma).into(circleImageView);
             }
         });
 
-        circleImageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
-                    if(ContextCompat.checkSelfPermission(SetUp.this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED){
-                        ActivityCompat.requestPermissions(SetUp.this,new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
-                    }
-                    else {
-                        CropImage.activity()
-                                .setGuidelines(CropImageView.Guidelines.ON)
-                                .setAspectRatio(1,1)
-                                .start(SetUp.this);
-//                        Intent intent = new Intent();
-//                        intent.setType("image/*");
-//                        intent.setAction(Intent.ACTION_GET_CONTENT);
-//                        startActivityForResult(intent, IMAGE_CODE);
-                    }
-                }
-            }
-        });
+        circleImageView.setOnClickListener(v -> pickPhoto.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build()));
+
+        savedata.setOnClickListener(v -> save());
     }
 
-    private void saveToFireStore(Task<UploadTask.TaskSnapshot> task, String nname, StorageReference srf) {
-        srf.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-            @Override
-            public void onSuccess(Uri uri) {
-                downloadUri = uri;
-                HashMap<String,Object>map = new HashMap<>();
-                map.put("name", nname);
-                map.put("image", downloadUri.toString());
+    private void save() {
+        String nname = name.getText().toString().trim();
+        if (nname.isEmpty() || (imageUri == null && existingImage == null)) {
+            Toast.makeText(this, "ছবি বেছে নিন এবং আপনার নাম লিখুন", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        pbar.setVisibility(View.VISIBLE);
 
-                firestore.collection("Users").document(uid).set(map).addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-                        if(task.isSuccessful()){
-                            pbar.setVisibility(View.INVISIBLE);
-                            Toast.makeText(SetUp.this,"photo gotten",Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(SetUp.this,MainActivity.class));
-                            finish();
-                        }
-                        else{
-                            pbar.setVisibility(View.INVISIBLE);
-                            Toast.makeText(SetUp.this,task.getException().getMessage(),Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                });
-            }
-        });
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if(requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE){
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            if(resultCode == RESULT_OK){
-                imageUri = result.getUri();
-                circleImageView.setImageURI(imageUri);
-                Toast.makeText(this,"photo Taken", Toast.LENGTH_SHORT).show();
-            }
-            else if(resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE){
-                Toast.makeText(this,result.getError().getMessage(), Toast.LENGTH_SHORT).show();
-            }
-            else{
-                Toast.makeText(this,"photo not Taken", Toast.LENGTH_SHORT).show();
+        String image = existingImage;
+        if (imageUri != null) {
+            try {
+                image = ImageUtil.toDataUrl(this, imageUri, 400);
+            } catch (Exception e) {
+                pbar.setVisibility(View.INVISIBLE);
+                Toast.makeText(this, "ছবি লোড করা যায়নি", Toast.LENGTH_SHORT).show();
+                return;
             }
         }
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("name", nname);
+        map.put("image", image);
+        firestore.collection("Users").document(uid).set(map)
+                .addOnSuccessListener(x -> {
+                    Toast.makeText(this, "প্রোফাইল সংরক্ষণ হয়েছে", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(this, MainActivity.class));
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    pbar.setVisibility(View.INVISIBLE);
+                    Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+                });
     }
 }

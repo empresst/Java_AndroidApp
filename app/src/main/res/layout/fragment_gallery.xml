@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ir1"
@@ -7,153 +7,377 @@
     android:layout_height="match_parent"
     tools:context=".ui.gallery.GalleryFragment">
 
-    <ScrollView
-        android:id="@+id/scrollView2"
-        android:layout_width="400dp"
-        android:layout_height="443dp"
-        android:contentDescription="@string/ani_mage"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.664">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="500dp"
+        <TextView
+            style="@style/BodyText"
+            android:text="গর্ভাবস্থায় মা ও শিশুর জন্য প্রতিদিন বাড়তি খাবার ও বিশেষ যত্ন দরকার। শিশুর সব পুষ্টি আসে মায়ের খাবার ও চিকিৎসকের দেওয়া সাপ্লিমেন্ট থেকে।" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            style="@style/FoodPhoto"
+            android:src="@drawable/prg" />
+
+        <TextView
+            style="@style/SectionHeading"
+            android:text="প্রতিদিন যা খাবেন" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
 
-            <ImageView
-                android:id="@+id/imageView15"
-                android:layout_width="300dp"
-                android:layout_height="300dp"
-                android:layout_marginLeft="30dp"
-                android:layout_marginRight="90dp"
-                android:src="@drawable/img" />
-
-            <TextView
-                android:id="@+id/textView7"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="30dp"
-                android:layout_marginRight="90dp"
-                android:text="First Trimestar Food Habit"
-                android:textColor="@color/pink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/textView8"
-                android:layout_width="360dp"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="মূল পরামর্শ"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• আমিষ ও আয়রন-জিংক-ক্যালসিয়ামের জন্য ডিম, গরু বা খাসির মাংস, মুরগি ও মাছ খান\n• ডাল, শিম জাতীয় খাবার, বাদাম ও বীজ খান — ভাত বা রুটির সাথে মিলিয়ে খাওয়া ভালো\n• অঙ্কুরিত ডাল-ছোলা এবং ভাপে, ভেজে বা ভিজিয়ে রান্না করা খাবার সহজে হজম হয়\n• প্রতিদিন সবুজ শাক, হলুদ/কমলা রঙের ও অন্যান্য সবজি খান — এতে আয়রন, ফলিক অ্যাসিড ও ভিটামিন এ আছে\n• পুরো গর্ভাবস্থায় মৌসুমি ফল খান, বিশেষ করে খাবারের পরে\n• শিশুর হাড় গঠনের জন্য প্রতিদিন দুধ ও দুধের তৈরি খাবার খান\n• পর্যাপ্ত নিরাপদ পানি পান করুন — গর্ভাবস্থায় পানির চাহিদা বাড়ে\n• নিয়মিত হালকা শারীরিক কাজ করুন এবং স্বাস্থ্যকর ওজন বজায় রাখুন\n• চিকিৎসকের পরামর্শ অনুযায়ী আয়রন ও ফলিক অ্যাসিড ট্যাবলেট খান" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            style="@style/FoodPhoto"
+            android:src="@drawable/img" />
+
+        <TextView
+            style="@style/SectionHeading"
+            android:text="ত্রৈমাসিক অনুযায়ী" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="60dp"
-                android:text="@string/Text1st"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                android:textColor="@color/black"
-                android:textSize="15sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="প্রথম ত্রৈমাসিক (১–১২ সপ্তাহ)"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
-            <ImageView
-                android:id="@+id/imageView14"
-                android:layout_width="350dp"
-                android:layout_marginTop="1dp"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:layout_height="350dp"
-                android:src="@drawable/pf" />
-            <TextView
-                android:id="@+id/textView9"
-                android:layout_width="350dp"
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• দৈনিক প্রায় ৮৫ ক্যালরি বাড়তি খাবার দরকার\n• এই সময় শিশুর অঙ্গ তৈরি হয় — জিংক খুব জরুরি (মাংস, ডিম, ডাল, বাদাম)\n• শিশুর মস্তিষ্ক ও মেরুদণ্ডের ত্রুটি প্রতিরোধে ফলিক অ্যাসিড দরকার (শাক-সবজি, ডাল; চিকিৎসকের দেওয়া ট্যাবলেট)" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:text="@string/Text2nd"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                android:textColor="@color/black"
-                android:textSize="15sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="দ্বিতীয় ত্রৈমাসিক (১৩–২৬ সপ্তাহ)"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/textView10"
-                android:layout_width="wrap_content"
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• দৈনিক প্রায় ২৮৫ ক্যালরি বাড়তি খাবার দরকার\n• আয়রন বিশেষ জরুরি — মাংস, মাছ, ডিম, সবুজ শাক\n• ক্যালসিয়ামের জন্য দুধ, দই, পালং শাক, কাঁটাসহ ছোট মাছ, মলা মাছ ও শুঁটকি" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="30dp"
-                android:layout_marginRight="90dp"
-                android:text="Second Trimestar Food Habit"
-                android:textColor="@color/pink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/textView11"
-                android:layout_marginTop="1dp"
-                android:layout_width="350dp"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="তৃতীয় ত্রৈমাসিক (২৭–৪০ সপ্তাহ)"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• দৈনিক প্রায় ৪৭৫ ক্যালরি বাড়তি খাবার দরকার\n• শেষ তিন মাসে শিশু জন্মের পরের জন্য আয়রন জমা করে — আয়রনসমৃদ্ধ খাবার চালিয়ে যান\n• দুধ, ডিম ও বাদাম খান — এগুলো কোলিন ও ক্যালসিয়ামের ভালো উৎস" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            style="@style/FoodPhoto"
+            android:src="@drawable/we" />
+
+        <TextView
+            style="@style/SectionHeading"
+            android:text="একদিনের নমুনা খাদ্য তালিকা" />
+
+        <TextView
+            style="@style/BodyText"
+            android:text="প্রায় ২৩০০ ক্যালরি; কাঁচা অবস্থায় ওজন। নিজের প্রয়োজন অনুযায়ী চিকিৎসক বা পুষ্টিবিদের সাথে মিলিয়ে নিন।" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:textColor="@color/black"
-                android:text="@string/Text3rd"/>
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <ImageView
-                android:id="@+id/imageView99"
-                android:layout_width="350dp"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:layout_height="200dp"
-                android:src="@drawable/we" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="দানাদার খাবার ও আলু"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/textView12"
-                android:layout_marginTop="1dp"
-                android:layout_width="350dp"
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• চাল — ১২০ গ্রাম\n• চিড়া — ৩০ গ্রাম\n• আটা — ৬০ গ্রাম\n• বিট — ১২০ গ্রাম\n• আলু — ১০০ গ্রাম" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:textColor="@color/black"
-                android:text="@string/Text4th"/>
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/textView13"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ডাল"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• ছোলার ডাল — ৩০ গ্রাম\n• মসুর ডাল — ৬০ গ্রাম" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="30dp"
-                android:layout_marginRight="90dp"
-                android:text="Third Trimestar Food Habit"
-                android:textColor="@color/pink"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/textView14"
-                android:layout_marginTop="1dp"
-                android:layout_width="350dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="মাছ, মাংস ও ডিম"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• কাচকি মাছ — ৭৫ গ্রাম\n• দেশি মুরগি — ৫০ গ্রাম\n• সেদ্ধ ডিম — ১টি" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:textColor="@color/black"
-                android:text="@string/Text3rd"/>
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <ImageView
-                android:id="@+id/imageView4"
-                android:layout_width="350dp"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:layout_height="200dp"
-                android:src="@drawable/fr" />
-            <TextView
-                android:id="@+id/textView15"
-                android:layout_marginTop="1dp"
-                android:layout_width="350dp"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="শাক-সবজি"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• পাট শাক — ১৫০ গ্রাম\n• ঢেঁড়স — ১১০ গ্রাম\n• মিষ্টি কুমড়া — ১০০ গ্রাম" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="1dp"
-                android:layout_marginRight="70dp"
-                android:textColor="@color/black"
-                android:text="@string/Text3rd"/>
+                android:orientation="vertical"
+                android:padding="16dp">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ফল"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
-        </androidx.appcompat.widget.LinearLayoutCompat>
-    </ScrollView>
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• পেয়ারা — ৫০ গ্রাম\n• কলা — ১০০ গ্রাম" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="দুধ, বাদাম ও তেল"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• গরুর দুধ — ১৫০ মিলি\n• দই — ১৫০ মিলি\n• চিনাবাদাম — ৩০ গ্রাম\n• সয়াবিন তেল — ৩০ মিলি" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            style="@style/FoodPhoto"
+            android:src="@drawable/k" />
+
+        <TextView
+            style="@style/SectionHeading"
+            android:text="গর্ভাবস্থায় কতটা ওজন বাড়া উচিত" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="গর্ভধারণের আগের ওজন অনুযায়ী"
+                    android:textColor="@color/pink_dark"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="0dp"
+                    android:text="• কম ওজন — ১৩ থেকে ১৮ কেজি\n• স্বাভাবিক ওজন — ১১ থেকে ১৬ কেজি\n• বেশি ওজন — ৭ থেকে ১১ কেজি\n• স্থূলতা — ৫ থেকে ৯ কেজি" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/BodyText"
+            android:layout_marginTop="8dp"
+            android:alpha="0.6"
+            android:textSize="12sp"
+            android:text="তথ্যসূত্র: জাতীয় খাদ্য নির্দেশিকা, বাংলাদেশ ২০২৫ (National Dietary Guidelines for Bangladesh 2025)। এটি সাধারণ নির্দেশনা — আপনার জন্য সঠিক খাবার ও সাপ্লিমেন্ট সম্পর্কে চিকিৎসকের পরামর্শ নিন।" />
+
+    </LinearLayout>
+</ScrollView>

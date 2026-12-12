@@ -52,7 +52,7 @@ public class LoginActivity extends AppCompatActivity {
                         @Override
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if(task.isSuccessful()){
-                                Toast.makeText(LoginActivity.this,"Login Successful",Toast.LENGTH_SHORT).show();
+                                Toast.makeText(LoginActivity.this,"সাইন ইন সফল হয়েছে",Toast.LENGTH_SHORT).show();
                                 startActivity(new Intent(LoginActivity.this, MainActivity.class));
                                 finish();
                             }
@@ -63,7 +63,7 @@ public class LoginActivity extends AppCompatActivity {
                     });
                 }
                 else {
-                    Toast.makeText(LoginActivity.this,"Please Enter email and password",Toast.LENGTH_SHORT).show();
+                    Toast.makeText(LoginActivity.this,"ইমেইল ও পাসওয়ার্ড লিখুন",Toast.LENGTH_SHORT).show();
                 }
             }
         });

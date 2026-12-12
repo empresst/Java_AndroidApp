@@ -7,7 +7,9 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="pink">#FF69B4</color>
+    <color name="pink">#E75480</color>
+    <color name="pink_dark">#C2185B</color>
+    <color name="screen_background">#FFF7FA</color>
     <color name="green">#097969</color>
     <color name="splash_screen_text_color">#151E30</color>
 </resources>
