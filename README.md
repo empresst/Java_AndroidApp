@@ -1,4 +1,4 @@
-# Pregancy care and Disease Detection
+# TryMamma: Pregnancy Care and Disease Detection
 
 ## Overview
 This is an Android application designed to improve maternal and fetal health for Bangladeshi women. Leveraging mobile health technologies (mHealth) and evidence-based clinical insights, it provides:
@@ -7,7 +7,7 @@ This is an Android application designed to improve maternal and fetal health for
 - Symptom-based disease prediction and healthcare guidance
 - Vaccination reminders and medication tracking
 - Community support and expert doctor consultations
-- Gestational tracking with 3D fetal visualization
+- Gestational tracking
 
 This app also integrates AI-ready data collection for potential predictive analytics in maternal health, making it relevant for research in AI, healthcare, and smart applications.
 
@@ -17,7 +17,7 @@ This app also integrates AI-ready data collection for potential predictive analy
 
 | Module      | Features                                                                                   |
 |------------|--------------------------------------------------------------------------------------------|
-| Home       | Jiggyasha (Q&A), Blog (community posts), Poramorsho (doctor posts), Chikitsak (direct consultations), 3D fetal visualization |
+| Home       | Jiggyasha (Q&A), Blog (community posts), Poramorsho (doctor posts), Chikitsak (direct consultations) |
 | Diet       | Food charts by trimester, daily intake tracking, nutrition deficiency alerts               |
 | Workouts   | Short, trimester-based exercise videos                                                     |
 | Health Tracker | Input symptoms for disease risk prediction, store vitals, generate analytics for doctors |
@@ -29,7 +29,7 @@ This app also integrates AI-ready data collection for potential predictive analy
 ## Technical Stack
 - **Platform:** Android  
 - **Language:** Java (OOP, Android SDK)  
-- **Database:** Firebase Realtime Database  
+- **Database:** Cloud Firestore  
 - **IDE:** Android Studio  
 - **Device Tested:** Realme 9 5G  
 - **Methodology:** Agile SDLC  
@@ -99,6 +99,7 @@ Community Interaction → Expert & Peer Support
 ---
 
 ## Future Enhancements
+- 3D fetal visualization for each week of pregnancy  
 - Integrate AI/ML models for predictive maternal health analytics  
 - Add personalized notifications using reinforcement learning  
 - Expand community module with sentiment analysis to detect urgent cases  
