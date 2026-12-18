@@ -45,10 +45,10 @@ This app also integrates AI-ready data collection for potential predictive analy
 Development followed the Software Development Life Cycle (SDLC) with Agile principles:
 
 1. **Planning:** Surveyed existing pregnancy apps, identified gaps for Bangladeshi users.  
-2. **Wireframing:** Developed taxonomy of problems from user comments & expert inputs.  
-3. **Design:** Collected feedback from 5 physical therapists, 3 IT experts, and 15 pregnant users.  
-4. **Prototyping:** Built functional UI/UX prototype to ensure usability.  
-5. **Testing & Deployment:** Iterative feedback loops, usability testing, and error prevention.
+2. **Wireframing:** Turned the gaps found in existing apps into a list of features.  
+3. **Design:** Designed screens and features around those gaps.  
+4. **Prototyping:** Built a functional UI/UX prototype.  
+5. **Testing & Deployment:** Tested the app on a device (Realme 9 5G) and released it as an APK.
 
 **Flowchart of App System:**
 
@@ -61,13 +61,12 @@ Community Interaction → Expert & Peer Support
 
 ---
 
-## Outcomes & Analysis
-- Immediate access to essential health information  
-- Faster doctor consultations and follow-ups  
-- Improved maternal & fetal health monitoring  
-- Early detection of diseases through symptom analysis  
-- Reduced maternal & infant mortality and morbidity  
-- Strong potential for AI-driven predictive analytics in maternal healthcare research  
+## Intended Benefits
+- Easy access to essential pregnancy health information in Bangla  
+- Quicker contact with doctors for questions and follow-ups  
+- Help with tracking pregnancy, medicines and checkups  
+- Prompting women to seek care early when symptoms appear  
+- A basis for future AI-driven research in maternal health  
 
 ---
 
